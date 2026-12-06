@@ -1,10 +1,15 @@
-package nl.adg.gnomewars.rules;
+package nl.adg.gnomewars.rules.pods;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
 import java.util.Collections;
 import java.util.List;
 import java.util.Map;
+import nl.adg.gnomewars.rules.Direction;
+import nl.adg.gnomewars.rules.Position;
+import nl.adg.gnomewars.rules.Tile;
+import nl.adg.gnomewars.rules.TileSet;
+import nl.adg.gnomewars.rules.Walls;
 import org.junit.jupiter.api.Test;
 
 class BlastCellsTest {

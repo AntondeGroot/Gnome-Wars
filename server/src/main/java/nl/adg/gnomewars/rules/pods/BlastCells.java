@@ -1,10 +1,13 @@
-package nl.adg.gnomewars.rules;
+package nl.adg.gnomewars.rules.pods;
 
 import static nl.adg.gnomewars.rules.Position.TILE_UNITS;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.IntStream;
+import nl.adg.gnomewars.rules.Direction;
+import nl.adg.gnomewars.rules.Obstacles;
+import nl.adg.gnomewars.rules.Position;
 
 /** The tiles a pod's blast covers. The same as the client's blast-cells.ts. */
 public final class BlastCells {
