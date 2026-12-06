@@ -5,7 +5,7 @@ import static nl.adg.gnomewars.rules.Terrain.FULL_SPEED_PERCENT;
 
 import java.util.Optional;
 
-/** A gnome walking the arena. The client's Gnome, without lives and drawing for now. */
+/** A gnome walking the arena. The client's Gnome, without what only the drawing needs. */
 public final class Gnome {
 
   /** Nothing in the way besides the walls. */
@@ -15,6 +15,8 @@ public final class Gnome {
 
   /** How many pods it may have, how far they blast and how fast it walks. */
   private final GnomeStats stats = new GnomeStats();
+  /** How many hits it can still take; out, it can't move or plant. */
+  private final Lives lives = new Lives();
   /** What it can never walk through, such as walls. */
   private final Obstacles walls;
   private Position position;
@@ -40,6 +42,10 @@ public final class Gnome {
     return stats;
   }
 
+  public Lives lives() {
+    return lives;
+  }
+
   /** One tick of walking on open ground, with only the walls in the way. */
   public void move(Direction direction) {
     move(direction, NO_OBSTACLES, FULL_SPEED_PERCENT);
@@ -48,10 +54,13 @@ public final class Gnome {
   /**
    * One tick of walking towards `direction`: as many units as its speed gives this tick, each one a
    * step or a nudge round a corner; see Step. Against a wall, or one of the `obstacles` such as
-   * pods, it stops there, turned that way. On slow ground it keeps only `speedPercent` of its
-   * speed.
+   * pods, it stops there, turned that way. Out, it stays put. On slow ground it keeps only
+   * `speedPercent` of its speed.
    */
   public void move(Direction direction, Obstacles obstacles, int speedPercent) {
+    if (lives.isOut()) {
+      return;
+    }
     facing = direction;
     Obstacles inTheWay = Obstacles.anyOf(walls, obstacles);
     int units = unitsThisTick(speedPercent);

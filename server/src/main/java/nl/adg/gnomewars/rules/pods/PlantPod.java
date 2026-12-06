@@ -12,13 +12,13 @@ public final class PlantPod {
 
   /**
    * A pod planted by `gnome` on `tick`, on the tile it mostly covers; empty when it may not plant
-   * one: it already has as many pods out as its limit, or a pod already lies on its tile. The
-   * caller adds the pod.
+   * one: it is out, it already has as many pods out as its limit, or a pod already lies on its
+   * tile. The caller adds the pod.
    */
   public static Optional<Pod> plant(Gnome gnome, List<Pod> pods, int tick) {
     Position tile = gnome.position().nearestTile();
     boolean atLimit = podsOwnedBy(gnome, pods) >= gnome.stats().getPodLimit();
-    if (atLimit || isTaken(tile, pods)) {
+    if (gnome.lives().isOut() || atLimit || isTaken(tile, pods)) {
       return Optional.empty();
     }
     return Optional.of(new Pod(tile, gnome, tick, gnome.stats().getBlastRange()));
