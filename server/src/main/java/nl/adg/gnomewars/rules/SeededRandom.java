@@ -4,7 +4,7 @@ package nl.adg.gnomewars.rules;
  * Random numbers from a seed (the mulberry32 generator), the same as the client's
  * seeded-random.ts: the same seed gives the same numbers in every browser and on the server.
  */
-public final class SeededRandom {
+public final class SeededRandom implements RandomInts {
 
   /** Added to the state before every number; part of mulberry32. */
   private static final int STEP = 0x6d2b79f5;
@@ -19,6 +19,7 @@ public final class SeededRandom {
   }
 
   /** A whole number from 0 up to, but not including, {@code bound}. */
+  @Override
   public int nextInt(int bound) {
     return (int) Math.floor(next() * bound);
   }
