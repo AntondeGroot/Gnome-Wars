@@ -1,6 +1,8 @@
-package nl.adg.gnomewars.rules;
+package nl.adg.gnomewars.rules.pods;
 
 import jakarta.annotation.Nullable;
+import nl.adg.gnomewars.rules.Direction;
+import nl.adg.gnomewars.rules.Position;
 
 /**
  * One tile a blast covers. Arms and ends have the direction they grow in; the centre has none. The

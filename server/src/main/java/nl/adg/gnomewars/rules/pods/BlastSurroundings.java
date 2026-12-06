@@ -1,4 +1,7 @@
-package nl.adg.gnomewars.rules;
+package nl.adg.gnomewars.rules.pods;
+
+import nl.adg.gnomewars.rules.Obstacles;
+import nl.adg.gnomewars.rules.TileSet;
 
 /**
  * What a blast meets on its way.
