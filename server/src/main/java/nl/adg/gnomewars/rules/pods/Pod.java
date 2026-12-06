@@ -12,4 +12,10 @@ import nl.adg.gnomewars.rules.Position;
  * @param blastRange how far it bursts: its gnome's blast range when it was planted. A range
  *     power-up picked up later only makes the pods planted after it stronger.
  */
-public record Pod(Position tile, Gnome owner, int plantedAt, int blastRange) {}
+public record Pod(Position tile, Gnome owner, int plantedAt, int blastRange) {
+
+  /** Whether its fuse has run out on `tick`, so it bursts. */
+  public boolean hasBurntOut(int tick) {
+    return tick - plantedAt >= PodRules.getFuseTicks();
+  }
+}
