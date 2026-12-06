@@ -157,27 +157,30 @@ describe('PodsOnLawn', () => {
   });
 
   it('stops two pods bursting on one tick at the same first breakable in a line', () => {
-    const hedgeRow = {
-      grid: ['..hh.'],
+    // Hedges at (2, 0) and (2, 1). Pod A, on (0, 1), reaches the hedge at (2, 1) from the left;
+    // pod B, on (2, 3), reaches the same hedge from below. Neither reaches the other's pod. If A's
+    // blast cleared (2, 1) before B's was worked out, B would grow on to the hedge at (2, 0).
+    const hedgeCorner = {
+      grid: ['..h.', '..h.', '....', '....'],
       tiles: { '.': { walkable: true }, h: { frame: 'hedge', breakable: true } },
     };
-    const breakables = Breakables.of(hedgeRow);
-    const pods = new PodsOnLawn(Walls.forBlasts(hedgeRow), breakables);
-    // Both with a range of 2. The first, on (0, 0), reaches the hedge at (2, 0). The second, on
-    // (1, 0), would reach the one at (3, 0) if the first blast cleared (2, 0) before its own was
-    // worked out.
-    const first = new Gnome(0, 0, Walls.of(hedgeRow));
-    const second = new Gnome(16, 0, Walls.of(hedgeRow));
-    first.stats.addBlastRange();
-    second.stats.addBlastRange();
+    const breakables = Breakables.of(hedgeCorner);
+    const pods = new PodsOnLawn(Walls.forBlasts(hedgeCorner), breakables);
+    // Range 3: enough for pod B to reach (2, 0) if nothing stopped it on (2, 1).
+    const plantsA = new Gnome(0, 16, Walls.of(hedgeCorner));
+    const plantsB = new Gnome(32, 48, Walls.of(hedgeCorner));
+    for (const gnome of [plantsA, plantsB]) {
+      gnome.stats.addBlastRange();
+      gnome.stats.addBlastRange();
+    }
 
-    pods.update(first, true, PLANTED_AT);
-    pods.update(second, false, PLANTED_AT);
-    pods.update(second, true, PLANTED_AT);
-    pods.update(first, false, BURNT_OUT_AT);
+    pods.update(plantsA, true, PLANTED_AT);
+    pods.update(plantsB, false, PLANTED_AT); // releases the button, so the next is a new press
+    pods.update(plantsB, true, PLANTED_AT);
+    pods.update(plantsA, false, BURNT_OUT_AT);
 
-    expect(breakables.has({ x: 2, y: 0 })).toBe(false);
-    expect(breakables.has({ x: 3, y: 0 })).toBe(true);
+    expect(breakables.has({ x: 2, y: 1 })).toBe(false);
+    expect(breakables.has({ x: 2, y: 0 })).toBe(true);
   });
 
   it('stops a gnome walking back onto its pod once it has stepped off', () => {
