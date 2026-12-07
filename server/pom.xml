@@ -85,6 +85,20 @@
         </includes>
       </resource>
     </resources>
+    <testResources>
+      <!-- Listing <testResources> replaces Maven's default, so the usual folder is named here too. -->
+      <testResource>
+        <directory>src/test/resources</directory>
+      </testResource>
+      <!-- The rule cases the client runs too: test-only, so they stay out of the war. -->
+      <testResource>
+        <directory>../shared</directory>
+        <targetPath>shared</targetPath>
+        <includes>
+          <include>rule-cases/**</include>
+        </includes>
+      </testResource>
+    </testResources>
     <plugins>
       <plugin>
         <groupId>org.springframework.boot</groupId>

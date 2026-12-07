@@ -1,10 +1,19 @@
 package nl.adg.gnomewars.rules;
 
-/** The four ways a gnome can walk or a blast can reach, with how one unit changes x and y. */
+import com.fasterxml.jackson.annotation.JsonProperty;
+
+/**
+ * The four ways a gnome can walk or a blast can reach, with how one unit changes x and y. In JSON
+ * they are written as the client writes them, in lower case.
+ */
 public enum Direction {
+  @JsonProperty("up")
   UP(0, -1),
+  @JsonProperty("down")
   DOWN(0, 1),
+  @JsonProperty("left")
   LEFT(-1, 0),
+  @JsonProperty("right")
   RIGHT(1, 0);
 
   private final int dx;
