@@ -22,4 +22,9 @@ public final class ArenaMap {
     return CONFIG.grid();
   }
 
+  /** The whole map: its grid and what is scattered over it. */
+  public static ArenaConfig getConfig() {
+    return CONFIG;
+  }
+
 }
