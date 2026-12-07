@@ -1,0 +1,26 @@
+[
+  {
+    "name": "plant, walk away, the blast breaks a hedge and a power-up drops",
+    "map": {
+      "grid": [".h", "..", ".."],
+      "tiles": {
+        ".": { "walkable": true },
+        "h": { "frame": "hedge", "breakable": true }
+      }
+    },
+    "starts": [{ "x": 0, "y": 0 }],
+    "seed": 7,
+    "inputs": [
+      { "ticks": 9 },
+      { "ticks": 1, "plant": true },
+      { "ticks": 32, "direction": "down" },
+      { "ticks": 58 }
+    ],
+    "expect": {
+      "gnomes": [{ "x": 0, "y": 32, "lives": 3 }],
+      "breakables": [],
+      "pods": [],
+      "powerUps": [{ "tile": { "x": 1, "y": 0 }, "kind": "range" }]
+    }
+  }
+]
